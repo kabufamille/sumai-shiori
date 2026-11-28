@@ -11,10 +11,11 @@
 import io, os, json, re, hashlib
 from html import escape as _esc  # 近所の催しの中身をエスケープ（11/25）
 
-ROOT = r"C:/dev/sumai-shiori"
+# どのPC（Windows・Mac）でも動くよう、この _source の1つ上＝リポジトリの根にする（2026-11-29）
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
 KANRI_NAME, KANRI_TEL, KANRI_HREF = "邑ハウジング株式会社", "03-3948-0101", "0339480101"
 KINKYU_TEL, KINKYU_HREF = "03-5923-7250", "0359237250"
-UPDATED = "2026年11月27日"
+UPDATED = "2026年11月29日"
 # フッターの帯の下に置く pol（けんじの店）のLINE案内。2026-10-26 けんじ決定・お知らせ欄には載せない。
 POL_LINE = "https://lin.ee/vKcp8Xd"
 
@@ -53,6 +54,7 @@ SUIDO_NEWS = ("2026-11-27", "🚰 2026年11月下旬から2027年11月ごろま�
 
 
 NEWS_COMMON = [
+    ("2026-11-29", "🗑️ 年末年始のごみ収集の「年内の最終日」と「年始の開始日」を、ゴミ出しのページに追加しました", "2027-01-09"),
     SUIDO_NEWS,
     ("2026-11-25", "近所の催しに12月の催し（地区祭・バルーンフェスタなど）を追加しました", "2026-12-31"),
     ("2026-10-21", "近所の催し（お祭り・地区祭など）のページを追加しました"),
@@ -550,6 +552,44 @@ def youbi_block(rows, town, extra_note=""):
     return "\n".join(out)
 
 
+
+# ---- 年末年始のごみ収集日（2026-11-29 けんじ依頼・練馬区の年末年始日程表）----
+# 豊玉北1〜4丁目と豊玉中1・2丁目は日付が同じ（日程表で確認）＝Ⅲ・Ⅱ（豊玉北4丁目）とラヴィール（豊玉中2丁目）で共通。
+# 年始の開始日（最後の 1/9）を過ぎたら、次の更新のついでに NENMATSU の呼び出しと news を外す。
+NENMATSU = [  # (cat, 名前, 最終日, 開始日)
+    ("burnable", "可燃ごみ", ("12/28", "月"), ("1/4", "月")),
+    ("nonburn", "不燃ごみ", ("12/15", "火"), ("1/5", "火")),
+    ("plastic", "プラスチック・古紙", ("12/30", "水"), ("1/6", "水")),
+    ("bottle", "びん・缶", ("12/26", "土"), ("1/9", "土")),
+    ("bottle", "ペットボトル", ("12/26", "土"), ("1/9", "土")),
+]
+
+
+def nenmatsu_block(town, plastic_only=False, extra_note=""):
+    rows = []
+    for cat, name, last, first in NENMATSU:
+        if plastic_only and name == "プラスチック・古紙":
+            name = "プラスチック"
+        rows.append(
+            '      <tr data-cat="%s"><th scope="row">%s</th>'
+            '<td class="nm-last"><b>%s</b><span>（%s）</span></td>'
+            '<td class="nm-first"><b>%s</b><span>（%s）</span></td></tr>'
+            % (cat, name, last[0], last[1], first[0], first[1]))
+    return '''
+  <h3 class="sub" id="nenmatsu">年末年始の収集日（今年の最終日と来年の開始日）</h3>
+  <table class="nm">
+    <thead><tr><th scope="col"></th><th scope="col" class="nm-last">今年の最終日</th><th scope="col" class="nm-first">来年の開始日</th></tr></thead>
+    <tbody>
+%s
+    </tbody>
+  </table>
+  <div class="note">
+    <p>最終日に大量のごみが出ると、収集に支障が出ます。早めに、少しずつお出しください。<br>
+    集積所に「年内の収集は終わりました」のシールが貼られたら、<strong>年始の開始日まで資源やごみを出さないでください</strong>。%s<br>
+    <span class="src">出典：練馬区の年末年始のごみ収集日程表（%s）</span></p>
+  </div>
+''' % ("\n".join(rows), extra_note, town)
+
 # ============================== 棟ごとの定義 ==============================
 
 BURN = ("burnable", "可燃ごみ", "週2回", ["月", "木"], "可燃ごみの収集日は毎週月曜日と木曜日です。")
@@ -595,6 +635,7 @@ BUILDINGS.append(dict(
     # 期限つきの告知（ホームのいちばん上）。書き方はラヴィールの alerts と同じ。
     alerts=[dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉北4丁目"),
+    nenmatsu=nenmatsu_block("豊玉北1〜4丁目"),
     koshi_label="古紙（水曜）",
     gomi_first="""
   <div class="item">
@@ -660,6 +701,8 @@ BUILDINGS.append(dict(
     youbi=youbi_block(
         [BURN, NONB, PLAS_ONLY, KOSHI_TUE, BOTT], "豊玉北4丁目",
         extra_note='<br><strong>古紙・古布は町会の資源回収のため、区の収集日（水曜）ではなく火曜日</strong>です。'),
+    nenmatsu=nenmatsu_block("豊玉北1〜4丁目", plastic_only=True,
+        extra_note='<br>古紙・古布（火曜）は町会の資源回収です。年末年始の日は、町会のお知らせでご確認ください。'),
     koshi_label="古紙・古布（火曜）",
     gomi_first="""
   <div class="item">
@@ -728,6 +771,7 @@ BUILDINGS.append(dict(
     #   書き方：alerts=[dict(end="YYYY-MM-DD", html="""<p class="nt">…</p><p>…</p>""")]（済んだら次の更新で消す）
     alerts=[dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉中2丁目"),
+    nenmatsu=nenmatsu_block("豊玉中1・2丁目"),
     koshi_label="古紙（水曜）",
     gomi_first="""
   <div class="item">
@@ -791,7 +835,7 @@ def build(b):
     pages = [
         dict(id="gomi", file="gomi.html", nav="ゴミ出し", title="ゴミの出し方について",
              icon="🗑️", img="gomi.webp", alt="可燃ゴミと容器包装プラスチックのゴミ箱",
-             body=b["gomi_first"] + GOMI_FUTATSU + b["gomi_extra"] + b["youbi"] + shurui_block(b["koshi_label"]) + SODAI + NOSHUUSHUU + NERIMA_LINKS + CLOSING),
+             body=b["gomi_first"] + GOMI_FUTATSU + b["gomi_extra"] + b["youbi"] + b["nenmatsu"] + shurui_block(b["koshi_label"]) + SODAI + NOSHUUSHUU + NERIMA_LINKS + CLOSING),
         dict(id="kyoyo", file="kyoyo.html", nav="共用部分の扱いについて", title="共用部分の扱いについて",
              icon="🏢", img="kyoyo.webp", alt="ものが置かれていない、きれいに保たれた共用廊下",
              body=b["kyoyo"]),

@@ -526,3 +526,25 @@ body.nav-locked{overflow:hidden;}
 .sponsor.wait small{opacity:0;}
 .sponsor.go small{animation:sp-in 1.6s ease-out both;}
 @keyframes sp-in{from{transform:translateX(100%);opacity:0;}to{transform:none;opacity:1;}}
+
+
+/* ---- 年末年始の収集日（2026-11-29） ---- */
+.nm{width:100%;border-collapse:separate;border-spacing:0 6px;margin:0 0 12px;font-size:15px;}
+.nm thead th{padding:8px 6px;border-radius:8px;font-size:14px;font-weight:700;text-align:center;}
+.nm thead th.nm-last{background:#fbe7e2;color:#9a3a28;}
+.nm thead th.nm-first{background:#e2f1dc;color:#3f6a32;}
+.nm tbody th{
+  --c:var(--accent);text-align:left;font-weight:700;padding:12px 10px;
+  background:var(--card);border:1px solid var(--line);border-right:0;
+  border-left:5px solid var(--c);border-radius:8px 0 0 8px;
+}
+.nm tbody tr[data-cat="burnable"] th{--c:#c9553f;}
+.nm tbody tr[data-cat="nonburn"] th{--c:#4a7c8c;}
+.nm tbody tr[data-cat="plastic"] th{--c:#d98324;}
+.nm tbody tr[data-cat="bottle"] th{--c:#3f8ec9;}
+.nm td{text-align:center;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-left:0;white-space:nowrap;}
+.nm td:last-child{border-radius:0 8px 8px 0;}
+.nm td b{font-size:19px;font-weight:700;}
+.nm td span{font-size:13px;margin-left:2px;color:var(--ink-sub);}
+.nm td.nm-last b{color:#b8412c;}
+.nm td.nm-first b{color:#3f7a30;}
