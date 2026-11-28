@@ -565,7 +565,7 @@ NENMATSU = [  # (cat, 名前, 最終日, 開始日)
 ]
 
 
-def nenmatsu_block(town, plastic_only=False, extra_note=""):
+def nenmatsu_table(plastic_only=False):
     rows = []
     for cat, name, last, first in NENMATSU:
         if plastic_only and name == "プラスチック・古紙":
@@ -575,20 +575,35 @@ def nenmatsu_block(town, plastic_only=False, extra_note=""):
             '<td class="nm-last"><b>%s</b><span>（%s）</span></td>'
             '<td class="nm-first"><b>%s</b><span>（%s）</span></td></tr>'
             % (cat, name, last[0], last[1], first[0], first[1]))
-    return '''
-  <h3 class="sub" id="nenmatsu">年末年始の収集日（今年の最終日と来年の開始日）</h3>
-  <table class="nm">
+    return '''<table class="nm">
     <thead><tr><th scope="col"></th><th scope="col" class="nm-last">今年の最終日</th><th scope="col" class="nm-first">来年の開始日</th></tr></thead>
     <tbody>
 %s
     </tbody>
-  </table>
+  </table>''' % "\n".join(rows)
+
+
+def nenmatsu_alert(plastic_only=False, extra_note=""):
+    """ホームのいちばん上に出す年末年始の収集日（赤枠）。end の翌日から、ページを開いた時に隠れる。"""
+    return '''
+    <p class="nt">🗑️ 年末年始のごみ収集日（今年の最終日と来年の開始日）</p>
+    <p>最終日に大量のごみが出ると、収集に支障が出ます。<strong>年内の収集が終わったら、年始の開始日まで資源やごみを出さないでください。</strong>%s</p>
+    %s
+    <p class="last"><a href="gomi.html#nenmatsu">くわしくは「ゴミ出し」のページへ ›</a></p>
+''' % (extra_note, nenmatsu_table(plastic_only))
+
+
+def nenmatsu_block(town, plastic_only=False, extra_note=""):
+    return '''
+  <h3 class="sub" id="nenmatsu">年末年始の収集日（今年の最終日と来年の開始日）</h3>
+  %s
   <div class="note">
     <p>最終日に大量のごみが出ると、収集に支障が出ます。早めに、少しずつお出しください。<br>
     集積所に「年内の収集は終わりました」のシールが貼られたら、<strong>年始の開始日まで資源やごみを出さないでください</strong>。%s<br>
     <span class="src">出典：練馬区の年末年始のごみ収集日程表（%s）</span></p>
   </div>
-''' % ("\n".join(rows), extra_note, town)
+''' % (nenmatsu_table(plastic_only), extra_note, town)
+
 
 # ============================== 棟ごとの定義 ==============================
 
@@ -633,7 +648,7 @@ BUILDINGS.append(dict(
         ("2025-09-12", ""),
     ],
     # 期限つきの告知（ホームのいちばん上）。書き方はラヴィールの alerts と同じ。
-    alerts=[dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉北4丁目"),
     nenmatsu=nenmatsu_block("豊玉北1〜4丁目"),
     koshi_label="古紙（水曜）",
@@ -697,7 +712,7 @@ BUILDINGS.append(dict(
         ("2025-09-12", ""),
     ],
     # 期限つきの告知（ホームのいちばん上）。書き方はラヴィールの alerts と同じ。
-    alerts=[dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert(plastic_only=True, extra_note='<br>古紙・古布（火曜）は町会の資源回収です。年末年始の日は、町会のお知らせでご確認ください。')), dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block(
         [BURN, NONB, PLAS_ONLY, KOSHI_TUE, BOTT], "豊玉北4丁目",
         extra_note='<br><strong>古紙・古布は町会の資源回収のため、区の収集日（水曜）ではなく火曜日</strong>です。'),
@@ -769,7 +784,7 @@ BUILDINGS.append(dict(
     ],
     # 期限つきの告知（ホームのいちばん上）。end を過ぎた日から自動で隠れる＝消し忘れても古い告知は出ない。
     #   書き方：alerts=[dict(end="YYYY-MM-DD", html="""<p class="nt">…</p><p>…</p>""")]（済んだら次の更新で消す）
-    alerts=[dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉中2丁目"),
     nenmatsu=nenmatsu_block("豊玉中1・2丁目"),
     koshi_label="古紙（水曜）",

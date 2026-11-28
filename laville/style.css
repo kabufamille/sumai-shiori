@@ -548,3 +548,7 @@ body.nav-locked{overflow:hidden;}
 .nm td span{font-size:13px;margin-left:2px;color:var(--ink-sub);}
 .nm td.nm-last b{color:#b8412c;}
 .nm td.nm-first b{color:#3f7a30;}
+
+/* 年末年始の表をホームの赤枠の中に置く */
+.notice-strong .nm{width:calc(100% - 32px);margin:0 16px 12px;}
+.notice-strong .nm td,.notice-strong .nm tbody th{background:var(--card);}
