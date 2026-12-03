@@ -15,7 +15,7 @@ from html import escape as _esc  # 近所の催しの中身をエスケープ（
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
 KANRI_NAME, KANRI_TEL, KANRI_HREF = "邑ハウジング株式会社", "03-3948-0101", "0339480101"
 KINKYU_TEL, KINKYU_HREF = "03-5923-7250", "0359237250"
-UPDATED = "2026年11月30日"
+UPDATED = "2026年12月3日"
 # フッターの帯の下に置く pol（けんじの店）のLINE案内。2026-10-26 けんじ決定・お知らせ欄には載せない。
 POL_LINE = "https://lin.ee/vKcp8Xd"
 
@@ -54,6 +54,7 @@ SUIDO_NEWS = ("2026-11-27", "🚰 2026年11月下旬から2027年11月ごろま�
 
 
 NEWS_COMMON = [
+    ("2026-12-03", "🚧 12月7日（月）〜12月15日（火）9時〜18時、豊中通りなどで電線類の地中化工事が続きます（くわしくはこのページのいちばん上へ）", "2026-12-15"),
     ("2026-11-29", "🗑️ 年末年始のごみ収集の「年内の最終日」と「年始の開始日」を、ゴミ出しのページに追加しました", "2027-01-09"),
     SUIDO_NEWS,
     ("2026-11-25", "近所の催しに12月の催し（地区祭・バルーンフェスタなど）を追加しました", "2026-12-31"),
@@ -614,21 +615,30 @@ PLAS_KOSHI = ("plastic", "プラスチック・古紙", "週1回", ["水"], "プ
 PLAS_ONLY = ("plastic", "プラスチック", "週1回", ["水"], "プラスチックの収集日は毎週水曜日です。")
 KOSHI_TUE = ("paper", "古紙・古布", "週1回", ["火"], "古紙と古布の収集日は毎週火曜日です。町会の資源回収のため、区の収集日とは異なります。")
 
-# 豊中通りの電線類地中化工事（各家への引込管工事）。ラヴィール・Ⅱの2棟だけ（2026-11-26 けんじ判断・Ⅲには出さない）。
-# 元は東電タウンプランニングのお知らせ1枚＝oshirase/chichuka_2026-12.pdf（直下の PDF は .gitignore で除外されるため別フォルダ）。12/8 から自動で隠れる。
+# 豊中通りの電線類地中化工事（東電タウンプランニング発注）。
+# 1回目＝12/2〜12/7（各家への引込管工事・oshirase/chichuka_2026-12.pdf）は Ⅱ・ラヴィールの2棟だけだった（2026-11-26 けんじ判断）。
+# 2回目＝12/7〜12/15（oshirase/chichuka_2026-12b.pdf）が届き、2026-12-03 けんじ依頼で1つの赤枠にまとめて3棟とも（Ⅲにも）出す。
+# 直下の PDF は .gitignore で除外されるため oshirase/ に置く。12/16 から自動で隠れる。
 CHICHUKA_ALERT = """
     <p class="nt">🚧 電線類の地中化工事のお知らせ（豊中通りなど）</p>
-    <p><strong>2026年12月2日（水）〜12月7日（月）9時〜18時</strong> に、練馬区豊玉中三丁目で工事があります。電線を地中に移すため、各家へ電気用の管を通す工事です。</p>
+    <p>練馬区豊玉中三丁目で、電線を地中に移すための工事があります。お知らせが2回届いています。<br>
+    <strong>1回目：2026年12月2日（水）〜12月7日（月）9時〜18時</strong>（各家へ電気用の管を通す工事）<br>
+    <strong>2回目：2026年12月7日（月）〜12月15日（火）9時〜18時</strong></p>
+    <p>2回目の日ごとの作業（案内図より）：<br>
+    ・12月7日（月）〜12月11日（金）：道路を掘って管を入れる作業（掘削・配管）<br>
+    ・12月15日（火）：道路を掘ってケーブルを引き入れる作業（掘削・ケーブル引き入れ）<br>
+    ・12月10日（木）と12月15日（火）は、ラヴィール豊玉・ファミーユ豊玉の前あたりで作業をします。</p>
     <p>・豊中通りは、片側交互通行で工事をします。<br>
-    ・ほかの道路は、車両通行止めか片側交互通行で工事をする場合があります。通行止めの時も、自転車と歩く人は通れます。<br>
+    ・ほかの道路は、昼間に車両通行止めか片側交互通行で工事をする場合があります。通行止めの時も、自転車と歩く人は通れます。<br>
     ・工事にともなう停電は、原則としてありません。<br>
+    ・電気の切り替えで停電が必要な時は、前もって日時の相談に来ます。<br>
     ・東電タウンプランニング株式会社や関係会社の社員を名乗る詐欺に注意してください。現場の責任者は身分証明書を持っています。<br>
     ・工事のあとの道路の舗装（本復旧）は別の日に行います。その時はあらためて連絡があります。</p>
-    <p class="last">工事内容のお問い合わせ：株式会社関電工 新宿工務所 <a href="tel:0359168331">03-5916-8331</a>／施工業者 株式会社ダイトー <a href="tel:0333307501">03-3330-7501</a>（お問い合わせ番号 21PX3918）<br>
+    <p class="last">工事内容のお問い合わせ：株式会社関電工 新宿工務所 <a href="tel:0359168331">03-5916-8331</a>（担当 小林）／施工業者 株式会社ダイトー <a href="tel:0333307501">03-3330-7501</a>（担当 金）（お問い合わせ番号 21PX3918）<br>
     発注者：東電タウンプランニング株式会社<br>
-    <a href="../oshirase/chichuka_2026-12.pdf" target="_blank" rel="noopener">届いたお知らせ（PDF）を見る ›</a></p>
+    <a href="../oshirase/chichuka_2026-12.pdf" target="_blank" rel="noopener">1回目に届いたお知らせ（PDF）を見る ›</a><br>
+    <a href="../oshirase/chichuka_2026-12b.pdf" target="_blank" rel="noopener">2回目に届いたお知らせ（PDF）を見る ›</a></p>
 """
-CHICHUKA_NEWS = ("2026-11-26", "🚧 12月2日（水）〜12月7日（月）9時〜18時、豊中通りなどで電線類の地中化工事があります（くわしくはこのページのいちばん上へ）", "2026-12-07")
 
 BUILDINGS = []
 
@@ -649,7 +659,7 @@ BUILDINGS.append(dict(
         ("2025-09-12", ""),
     ],
     # 期限つきの告知（ホームのいちばん上）。書き方はラヴィールの alerts と同じ。
-    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2026-12-15", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉北4丁目"),
     nenmatsu=nenmatsu_block("豊玉北1〜4丁目"),
     koshi_label="古紙（水曜）",
@@ -703,7 +713,6 @@ BUILDINGS.append(dict(
     town="豊玉北4丁目",
     current_url="https://sites.google.com/view/famille22025",
     news_own=[
-        CHICHUKA_NEWS,
         ("2026-11-29", "🌙 12月22日（火）〜26日（土）の夜8時から1時間ほど、豊玉北四丁目自治会の年末夜警（防火・防犯パトロール）があります。集合は豊中公園（ロケット公園）です（自治会のチラシの案内で、会員の方への呼びかけです）", "2026-12-26"),
         ("2026-11-02", "🧹 11月29日（日）午前10時から豊玉北四丁目の地域内清掃があります（くわしくは「近所の催し」のページへ）", "2026-11-29"),
         ("2025-10-27", ""),
@@ -714,7 +723,7 @@ BUILDINGS.append(dict(
         ("2025-09-12", ""),
     ],
     # 期限つきの告知（ホームのいちばん上）。書き方はラヴィールの alerts と同じ。
-    alerts=[dict(end="2027-01-09", html=nenmatsu_alert(plastic_only=True, extra_note='<br>古紙・古布（火曜）は町会の資源回収です。年末年始の日は、町会のお知らせでご確認ください。')), dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert(plastic_only=True, extra_note='<br>古紙・古布（火曜）は町会の資源回収です。年末年始の日は、町会のお知らせでご確認ください。')), dict(end="2026-12-15", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block(
         [BURN, NONB, PLAS_ONLY, KOSHI_TUE, BOTT], "豊玉北4丁目",
         extra_note='<br><strong>古紙・古布は町会の資源回収のため、区の収集日（水曜）ではなく火曜日</strong>です。'),
@@ -777,7 +786,6 @@ BUILDINGS.append(dict(
     town="豊玉中2丁目",
     current_url="https://sites.google.com/view/laville2025",
     news_own=[
-        CHICHUKA_NEWS,
         ("2026-09-09", "玄関ドアの開閉についてのお願いを追加しました"),
         ("2025-10-15", ""),
         ("2025-09-26", ""),
@@ -786,7 +794,7 @@ BUILDINGS.append(dict(
     ],
     # 期限つきの告知（ホームのいちばん上）。end を過ぎた日から自動で隠れる＝消し忘れても古い告知は出ない。
     #   書き方：alerts=[dict(end="YYYY-MM-DD", html="""<p class="nt">…</p><p>…</p>""")]（済んだら次の更新で消す）
-    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2026-12-07", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
+    alerts=[dict(end="2027-01-09", html=nenmatsu_alert()), dict(end="2026-12-15", html=CHICHUKA_ALERT), dict(end="2027-11-30", html=SUIDO_ALERT)],
     youbi=youbi_block([BURN, NONB, PLAS_KOSHI, BOTT], "豊玉中2丁目"),
     nenmatsu=nenmatsu_block("豊玉中1・2丁目"),
     koshi_label="古紙（水曜）",
