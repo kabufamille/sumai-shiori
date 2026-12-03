@@ -588,7 +588,7 @@ def nenmatsu_alert(plastic_only=False, extra_note=""):
     """ホームのいちばん上に出す年末年始の収集日（赤枠）。end の翌日から、ページを開いた時に隠れる。"""
     return '''
     <p class="nt">🗑️ 年末年始のごみ収集日（今年の最終日と来年の開始日）</p>
-    <p>最終日に大量のごみが出ると、収集に支障が出ます。<strong>年内の収集が終わったら、年始の開始日まで資源やごみを出さないでください。</strong>%s</p>
+    <p>最終日に大量のごみが出ると、収集に支障が出ます。<strong>年内の最終日と年始の開始日を確かめて、計画的にごみ出しをしていただけると助かります。</strong>%s</p>
     %s
     <p class="last"><a href="gomi.html#nenmatsu">くわしくは「ゴミ出し」のページへ ›</a></p>
 ''' % (extra_note, nenmatsu_table(plastic_only))
@@ -600,7 +600,7 @@ def nenmatsu_block(town, plastic_only=False, extra_note=""):
   %s
   <div class="note">
     <p>最終日に大量のごみが出ると、収集に支障が出ます。早めに、少しずつお出しください。<br>
-    集積所に「年内の収集は終わりました」のシールが貼られたら、<strong>年始の開始日まで資源やごみを出さないでください</strong>。%s<br>
+    集積所に「年内の収集は終わりました」のシールが貼られたら、年内の収集は終わりです。<strong>年内の最終日と年始の開始日を確かめて、計画的にごみ出しをしていただけると助かります</strong>。%s<br>
     <span class="src">出典：練馬区の年末年始のごみ収集日程表（%s）</span></p>
   </div>
 ''' % (nenmatsu_table(plastic_only), extra_note, town)
