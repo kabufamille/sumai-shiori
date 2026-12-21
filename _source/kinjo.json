@@ -1,6 +1,6 @@
 {
   "_説明": "近所の催し（3棟共通）。月1回Claudeがその月の分（1か月分だけ）の候補を探し、けんじが選んだものだけここに入れて（けんじ 10/21「一度私が選定してから入れましょう」） gen_sites.py を流す。start/end は YYYY-MM-DD（1日だけなら end は省略）。終わった催しはページを開いた時に自動で隠れる（消さなくてよい）。日時・場所は出典ページで確かめたものだけ書く。only＝載せる棟を絞る時だけ書く（例 [\"famille2\",\"famille3\"]・無ければ3棟とも）。url は掲示物だけの催しなら空でよい。kind＝matsuri（祭り・フェスタ）／bousai（防災）／sumai（住まい・建物）／sonota",
-  "checked": "2026-11-25",
+  "checked": "2026-12-21",
   "events": [
     {
       "start": "2026-10-24",
@@ -190,6 +190,42 @@
       "place": "豊玉北地区区民館 1階",
       "note": "地域の方の写真・絵・手芸などの作品展示",
       "url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/event/chikukan/moyooshi/toyotamakita.html"
+    },
+    {
+      "start": "2027-01-10",
+      "kind": "matsuri",
+      "title": "第一地区祭（豊玉第二小学校）",
+      "time": "10:00〜12:00",
+      "place": "豊玉第二小学校（豊玉上2-16-1）",
+      "note": "豚汁、昔遊び、ストラックアウト等",
+      "url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/annai/omatsuri/chikusai/20260616103208700.html"
+    },
+    {
+      "start": "2027-01-19",
+      "kind": "matsuri",
+      "title": "区役所マルシェ《会って好きになる練馬の旬》",
+      "time": "10:00〜14:00",
+      "place": "練馬区役所本庁舎1階アトリウム（豊玉北6-12-1）",
+      "note": "",
+      "url": "https://www.nerimakanko.jp/event/detail.php?event_id=e000003050"
+    },
+    {
+      "start": "2027-01-20",
+      "kind": "sonota",
+      "title": "第321回アトリウムミニステージ",
+      "time": "12:15〜12:45",
+      "place": "練馬区役所本庁舎1階アトリウム（東京都練馬区豊玉北6丁目12番1号）",
+      "note": "",
+      "url": "https://www.nerimakanko.jp/event/detail.php?event_id=e000003064"
+    },
+    {
+      "start": "2027-01-24",
+      "kind": "sonota",
+      "title": "練馬区演奏家協会レクチャーコンサート ふたつの三重奏―フランスの色彩×ウィーンの響き―",
+      "time": "15:00開演",
+      "place": "練馬文化センター 小ホール（練馬1-17-37）",
+      "note": "",
+      "url": "https://www.nerimakanko.jp/event/detail.php?event_id=e000002981"
     }
   ]
 }
