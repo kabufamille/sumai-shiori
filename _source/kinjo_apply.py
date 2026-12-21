@@ -28,6 +28,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Windows の既定（cp932）だと日本語の表示で UnicodeEncodeError になる（2026-12-21 直し）
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8")
+
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 KINJO = SRC / "kinjo.json"
